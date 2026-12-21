@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Record Management</title>
+</head>
+<body>
+    <h1>University Student Records</h1>
+    <p>Open the browser console to see the student records and results.</p>
+
+    <script>
+        let students = [
+            { id: 1, name: "Aman", marks: 75, attendance: 88 },
+            { id: 2, name: "Simran", marks: 58, attendance: 80 },
+            { id: 3, name: "Ravi", marks: 82, attendance: 92 },
+            { id: 4, name: "Meena", marks: 65, attendance: 85 },
+            { id: 5, name: "Karan", marks: 49, attendance: 72 }
+        ];
+
+        let student = students.find(function(item) {
+            return item.id === 3;
+        });
+        console.log("Student with ID 3:", student);
+
+        let names = students.map(function(item) {
+            return item.name;
+        });
+        console.log("Names of all students:", names);
+
+        let passedStudents = students.filter(function(item) {
+            return item.marks >= 60;
+        });
+        console.log("Students with 60 or more marks:", passedStudents);
+
+        console.log("Name and marks of each student:");
+        students.forEach(function(item) {
+            console.log(item.name + " scored " + item.marks);
+        });
+
+        let totalMarks = students.reduce(function(total, item) {
+            return total + item.marks;
+        }, 0);
+        console.log("Total marks:", totalMarks);
+
+        let averageMarks = students.reduce(function(total, item) {
+            return total + item.marks;
+        }, 0) / students.length;
+        console.log("Average marks:", averageMarks);
+    </script>
+</body>
+</html>

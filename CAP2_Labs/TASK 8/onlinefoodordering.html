@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Food Ordering and Billing</title>
+</head>
+<body>
+    <h1>Online Food Ordering and Billing System</h1>
+    <p>Follow the prompts to place an order. Open the browser console to see menu results.</p>
+
+    <script>
+        let foodItems = [
+            { id: 1, name: "Burger", price: 250, available: true },
+            { id: 2, name: "Fries", price: 120, available: true },
+            { id: 3, name: "Pizza", price: 450, available: true },
+            { id: 4, name: "Salad", price: 180, available: false },
+            { id: 5, name: "Sandwich", price: 150, available: true }
+        ];
+
+        let customerName = prompt("Enter your name:");
+        let itemId = Number(prompt("Enter the food item ID (1 to 5):"));
+        let quantity = Number(prompt("Enter the quantity:"));
+        let isMember = confirm("Are you a registered member?");
+
+        let extraRequest = null;
+        let couponCode;
+
+        let availableNames = foodItems
+            .filter(function(item) {
+                return item.available;
+            })
+            .map(function(item) {
+                return item.name;
+            });
+
+        console.log("Available food names:", availableNames);
+
+        let itemsBelow200 = foodItems.filter(function(item) {
+            return item.price < 200;
+        });
+        console.log("Food items below Rs. 200:", itemsBelow200);
+
+        console.log("Available food item prices:");
+        foodItems.forEach(function(item) {
+            if (item.available) {
+                console.log(item.name + ": Rs. " + item.price);
+            }
+        });
+
+        let menuValue = foodItems.reduce(function(total, item) {
+            return total + item.price;
+        }, 0);
+        console.log("Total value of all menu items: Rs. " + menuValue);
+
+        let selectedItem = foodItems.find(function(item) {
+            return item.id === itemId;
+        });
+        console.log("Selected food item:", selectedItem);
+
+        if (selectedItem && selectedItem.available && quantity > 0) {
+            let totalAmount = selectedItem.price * quantity;
+            let qualifiesForDiscount = isMember && totalAmount >= 500;
+
+            let discountRate = totalAmount >= 500
+                ? (isMember ? 0.15 : 0.05)
+                : 0;
+
+            let discount = totalAmount * discountRate;
+            let finalAmount = totalAmount;
+            finalAmount -= discount;
+
+            alert(
+                "Customer: " + customerName +
+                "\nFood item: " + selectedItem.name +
+                "\nQuantity: " + quantity +
+                "\nTotal amount: Rs. " + totalAmount.toFixed(2) +
+                "\nDiscount: Rs. " + discount.toFixed(2) +
+                "\nFinal payable amount: Rs. " + finalAmount.toFixed(2)
+            );
+        } else {
+            alert("That item is unavailable, or the item ID or quantity is invalid.");
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+}
+
+.bar {
+    background-color: navy;
+    color: white;
+    padding: 15px 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.links {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.links a {
+    color: white;
+    text-decoration: none;
+    padding: 10px;
+}
+
+.links a:hover {
+    background-color: lightblue;
+    color: black;
+}
+
+@media (max-width: 600px) {
+    .bar {
+        flex-direction: column;
+    }
+
+    .links {
+        flex-direction: column;
+        gap: 5px;
+    }
+}

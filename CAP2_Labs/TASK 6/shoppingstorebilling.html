@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Shopping Store Billing</title>
+</head>
+<body>
+    <h1>Shopping Store Billing System</h1>
+    <p>Refresh the page to calculate a bill.</p>
+
+    <script>
+        let customerName = prompt("Enter customer name:");
+        let purchaseAmount = Number(prompt("Enter purchase amount in rupees:"));
+        let isPremium = confirm("Is the customer a premium member?");
+
+        let membership = isPremium ? "Premium" : "Regular";
+        let discountRate = purchaseAmount >= 2000
+            ? (isPremium ? 0.20 : 0.10)
+            : 0;
+
+        let discountAmount = purchaseAmount * discountRate;
+        let finalAmount = purchaseAmount;
+        finalAmount -= discountAmount;
+
+        let qualifiesForPremiumDiscount = isPremium && purchaseAmount >= 2000;
+
+        let extraNote = undefined;
+        let offerCode = null;
+        let customer = { name: customerName, membership: membership };
+        let products = ["Book", "Pen"];
+
+        alert(
+            "Customer: " + customer.name +
+            "\nPurchase amount: Rs. " + purchaseAmount.toFixed(2) +
+            "\nMembership: " + customer.membership +
+            "\nDiscount: Rs. " + discountAmount.toFixed(2) +
+            "\nFinal amount: Rs. " + finalAmount.toFixed(2)
+        );
+    </script>
+</body>
+</html>
